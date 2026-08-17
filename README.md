@@ -1,5 +1,15 @@
 # LEO-RNFC BDS-3 Regional Navigation Augmentation
 
+## Current handoff note — 2026-08-17
+
+This repository is a current-state handoff for project continuation.
+
+- The latest validated report figures are under figures/current/.
+- Current MATLAB core chain has been runtime-checked.
+- Historical BDS/PDOP numerical results should be treated as pilot/process evidence due to unresolved ephemeris-time alignment.
+- The current Walker-LowCost example (Ns24/P2/S12/F1) is a low-cost constrained baseline and does not represent an optimized/strong Walker constellation.
+- Formal S09C multiday ephemeris integration, strong Walker baseline, SP3-integrated validation and WLS/HPE/VPE remain open work.
+
 ## Current project state
 
 - 主要 RNFC / BDS / CCEC 工程扩展已完成：枚举、RGT、J2、访问、DOP、Walker、BDS-3 BRDM、早晚高峰、遮挡、成本与可视化。
