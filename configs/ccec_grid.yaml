@@ -1,0 +1,89 @@
+# ============================================================
+# S09C CCEC Grid Configuration
+# version: 1.0 (Phase B.1 pilot)
+# Used by: scripts_paper/S09C_ccec_dop_executor.m
+# ============================================================
+
+region_id: China_Coastal_Corridor
+description: >
+  China Coastal Economic Corridor (CCEC) grid configurations.
+  Phase B.1 uses pilot_7x7 (matches S09A2 fallback for apples-to-apples).
+  Phase B.2 switches to ccec_poly (CCEC polygon interior grid).
+
+# Active mode — change to ccec_poly for Phase B.2
+default_mode: pilot_7x7
+
+modes:
+
+  pilot_7x7:
+    description: "Phase B.1: matches S09A2 geometry fallback exactly"
+    type: latlon_rect
+    lat_range: [18, 50]
+    lon_range: [95, 125]
+    n_lat: 7
+    n_lon: 7
+    n_pts: 49
+    note: >
+      Identical to S09A2's linspace(18,50,7) x linspace(95,125,7) fallback.
+      Enables direct geometry-score vs DOP-score comparison.
+
+  ccec_poly:
+    description: "Phase B.2: CCEC coastal polygon interior grid"
+    type: polygon_filtered
+    source_function: "coverage.load_region('China_Coastal_Corridor')"
+    spacing_deg: 2.0
+    approx_n_pts: 28
+    note: >
+      Grid points inside CCEC polygon (Bohai Rim → Yangtze Delta →
+      Taiwan Strait west coast → Pearl River Delta).
+      Requires +coverage/load_region.m with China_Coastal_Corridor polygon.
+
+  debug_3x3:
+    description: "Debug only — 9 points, fast"
+    type: latlon_rect
+    lat_range: [22, 40]
+    lon_range: [110, 122]
+    n_lat: 3
+    n_lon: 3
+    n_pts: 9
+
+# ---- Peak window config (read from ccec_dualpeak.yaml) ----
+peak_windows:
+  source_config: "configs/ccec_dualpeak.yaml"
+  timezone: Asia/Shanghai
+  intervals:
+    morning: [7, 9]    # BJT hours
+    evening: [17, 19]
+
+# ---- Elevation masks ----
+environments:
+  normal:
+    min_elevation_deg: 10.0
+    label: normal
+  urban_blockage_30:
+    min_elevation_deg: 30.0
+    label: urban_30deg
+  urban_blockage_40:
+    min_elevation_deg: 40.0
+    label: urban_40deg
+  urban_blockage_50:
+    min_elevation_deg: 50.0
+    label: urban_50deg
+
+# ---- Cycle lengths ----
+cycles:
+  debug_48h:
+    duration_days: 2
+    dt_min: 10
+    n_epochs: 288
+    label: debug
+  cycle_7d:
+    duration_days: 7
+    dt_min: 10
+    n_epochs: 1008
+    label: cycle7d
+  target_14d:
+    duration_days: 14
+    dt_min: 10
+    n_epochs: 2016
+    label: paper14d

@@ -1,0 +1,38 @@
+# MATLAB / editor
+*.asv
+*.m~
+.matlab/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local run state / output pointers
+*.log
+last_run.txt
+latest.txt
+runs/
+ops/
+project_control/
+results/
+
+# Mirrors and local-only trees
+_AI_REVIEW_EXPORT/
+Users/
+.agents/
+.cursor/
+.codex/
+
+# Large data intentionally not committed
+data/raw/
+data/paper_results/*/
+data/results/experiments/
+data/gnss_almanac/*.gz
+
+# Demo output directories created by local runs
+report_workspace/
+REPORT_WORKSPACE/

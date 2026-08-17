@@ -1,0 +1,44 @@
+# China Coastal Economic Corridor (CCEC), morning + evening peak windows.
+
+scenario:
+  name: ccec_dualpeak
+  region: China_Coastal_Corridor
+  epoch_utc: "2025-05-05T00:00:00Z"
+  duration_days: 14
+
+orbit_common:
+  NpNd_sweep:
+    - [15, 1]
+    - [29, 2]
+    - [44, 3]
+    - [59, 4]
+    - [74, 5]
+    - [89, 6]
+  inc_deg: 80.0
+  ecc: 0.001
+  argp_deg: 0.0
+  altitude_km_bounds: [300, 1500]
+
+sensor:
+  type: cone
+  half_angle_deg: 60.0
+  min_elevation_deg: 10.0
+
+constellation_search:
+  Ns_range: [16, 80]
+  Ns_sweep: [20, 30, 40, 50, 60, 80]
+  NOmega_ratio_range: [0.3, 1.0]
+
+time_window:
+  tz: Asia/Shanghai
+  daily_intervals:
+    - [7, 9]
+    - [17, 19]
+
+navigation:
+  dop_threshold_PDOP: 6.0
+
+objectives:
+  - { name: ccec_peak_bds3_augmentation, weight: 1.0 }
+  - { name: peak_PDOP_p95, weight: 0.5 }
+  - { name: cost_normalized_gain, weight: 0.5 }

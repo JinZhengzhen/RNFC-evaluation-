@@ -1,0 +1,33 @@
+classdef viz_plot_dop_timeseries_test < matlab.unittest.TestCase
+    %VIZ_PLOT_DOP_TIMESERIES_TEST  DOP time series at one grid point.
+
+    methods (Test)
+        function test_smoke(testCase)
+            Nt = 24;
+            Ng = 5;
+            t_arr = datetime(2025, 1, 1, 'TimeZone', 'UTC') + minutes((0:Nt - 1).' * 15);
+            dopTab = struct( ...
+                'GDOP', 1 + rand(Ng, Nt), ...
+                'PDOP', 1 + rand(Ng, Nt), ...
+                'HDOP', 1 + rand(Ng, Nt), ...
+                'VDOP', 1 + rand(Ng, Nt), ...
+                'TDOP', 1 + rand(Ng, Nt), ...
+                't_arr', t_arr);
+            f = figure('Visible', 'off');
+            testCase.addTeardown(@() close(f));
+            viz.plot_dop_timeseries(dopTab, 3, t_arr, ...
+                struct('show_types', {{'PDOP', 'GDOP'}}, 'threshold_line', 3.5, 'theme', 'paper'));
+            testCase.verifyTrue(isgraphics(gca));
+        end
+
+        function test_t_mismatch_errors(testCase)
+            dopTab = struct('GDOP', ones(2, 2), 'PDOP', ones(2, 2), 'HDOP', ones(2, 2), ...
+                'VDOP', ones(2, 2), 'TDOP', ones(2, 2), ...
+                't_arr', datetime(2025, 1, 1, 'TimeZone', 'UTC') + minutes([0; 15]));
+            t_bad = datetime(2025, 6, 1, 'TimeZone', 'UTC') + minutes([0; 15]);
+            testCase.verifyError(@() viz.plot_dop_timeseries(dopTab, 1, t_bad, struct()), ...
+                'TWRNFC:viz:InvalidInput');
+        end
+    end
+
+end

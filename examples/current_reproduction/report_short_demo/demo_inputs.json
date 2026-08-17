@@ -1,0 +1,118 @@
+﻿{
+  "contract_id": "TASK-REPORT-SHORT-DEMO-20260817",
+  "result_level": "REPORT_ONLY_SHORT_REPRODUCTION_DEMO",
+  "tags": [
+    "NOT_PUBLICATION_GRADE",
+    "NOT_FORMAL_SCIENCE_RESULT",
+    "TOE_MAX_AGE_PROVISIONAL",
+    "CURRENT_REPO_RUNTIME_DEMONSTRATION"
+  ],
+  "brdm": {
+    "files": [
+      "<LEGACY_PROJECT_ROOT>",
+      "<LEGACY_PROJECT_ROOT>"
+    ],
+    "sha256": [
+      "dbc01dc9716ab1a63e62b33a9290c2e153d091aac36ff27537b1568f049acfd7",
+      "522a30d2bcb788635fe643efce253afd276ac2e48eda02566938b170fe0b9647"
+    ],
+    "system_filter": "BDS",
+    "filters": "filter_bds3_prn then filter_healthy_almanac"
+  },
+  "simulation": {
+    "t0_utc": "2025-05-05T00:00:00Z",
+    "duration_hours": 2,
+    "dt_minutes": 10,
+    "n_epochs": 13,
+    "display_timezone": "Asia/Shanghai"
+  },
+  "grid": {
+    "region_id": "China_Coastal_Corridor",
+    "contract": "coverage.load_region + coverage.make_grid(region,5,5,latlon)",
+    "n_points": 5,
+    "lat_deg": [
+      25.700000000000003,
+      35.7,
+      40.70000000000001,
+      30.700000000000006,
+      35.7
+    ],
+    "lon_deg": [
+      118.50000000000001,
+      118.50000000000001,
+      118.50000000000001,
+      123.5,
+      123.5
+    ],
+    "alt_m": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "weights_m2": [
+      279154315172.90356,
+      251584066010.31866,
+      234870567579.00568,
+      266382857788.68066,
+      251584066010.31866
+    ]
+  },
+  "candidates": {
+    "rnfc": {
+      "candidate_id": "RNFC_Ns24_Np13_Nd1_idx0001",
+      "Ns": 24,
+      "Np": 13,
+      "Nd": 1,
+      "candidate_index": 1,
+      "a_m": 7578089.69420265,
+      "e": 0.001,
+      "i_deg": 80,
+      "argp_deg": 0,
+      "raan_offset_deg": 90,
+      "ma_offset_deg": 90,
+      "epoch_utc": "2025-05-05T00:00:00Z"
+    },
+    "walker": {
+      "candidate_id": "WLC_Ns24_P2_S12_F1_RGT13_1",
+      "Ns": 24,
+      "P": 2,
+      "S": 12,
+      "F": 1,
+      "a_m": 7578089.69420265,
+      "e": 0.001,
+      "i_deg": 80,
+      "argp_deg": 0,
+      "raan_offset_deg": 0,
+      "ma_offset_deg": 0,
+      "epoch_utc": "2025-05-05T00:00:00Z"
+    }
+  },
+  "evaluation": {
+    "min_elevation_deg": 10,
+    "leo_sensor_half_angle_deg": 60,
+    "store_sat_ecef": true,
+    "dop_clock_per_system": true,
+    "dop_frame": "ENU",
+    "system_id_BDS": "BDS",
+    "system_id_LEO": "LEO"
+  },
+  "toe": [
+    {
+      "ephemeris_mode": "multiday",
+      "max_toe_age_hours": 2,
+      "status": "DIAGNOSTIC_VALUE_ONLY"
+    },
+    {
+      "ephemeris_mode": "multiday",
+      "max_toe_age_hours": 2,
+      "status": "PROVISIONAL_NOT_APPROVED"
+    },
+    {
+      "ephemeris_mode": "multiday",
+      "max_toe_age_hours": 2,
+      "status": "NOT_SCIENTIFICALLY_FROZEN"
+    }
+  ]
+}

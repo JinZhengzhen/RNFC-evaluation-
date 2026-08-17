@@ -1,0 +1,105 @@
+{
+  "schema_name": "data_asset_manifest",
+  "schema_version": "0.2-draft-round07b-precheck",
+  "description": "Per-run manifest for data/paper_results/<run_id>/data_asset_manifest.json.",
+  "required_for_levels": [
+    "paper_candidate",
+    "official_publication_grade"
+  ],
+  "asset_row_required": [
+    "data_asset_id",
+    "asset_type",
+    "date_range",
+    "duration_days",
+    "allowed_result_levels",
+    "forbidden_result_levels",
+    "source",
+    "checksum_or_version",
+    "notes"
+  ],
+  "single_day_brdm_policy": {
+    "allowed_result_levels": [
+      "dry_run",
+      "smoke",
+      "pilot_diagnostic"
+    ],
+    "forbidden_result_levels": [
+      "engineering",
+      "paper_candidate",
+      "official",
+      "official_publication_grade"
+    ]
+  },
+  "fields": {
+    "manifest_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "assets": {
+      "type": "array",
+      "item_fields": {
+        "data_asset_id": {
+          "type": "string",
+          "description": "Stable id referenced by result_manifest.data_asset_id."
+        },
+        "asset_type": {
+          "type": "string",
+          "description": "e.g. gnss_almanac, region_shape, config_yaml."
+        },
+        "date_range": {
+          "type": "object",
+          "description": "date_start_utc and date_end_utc ISO-8601 Z."
+        },
+        "duration_days": {
+          "type": "number",
+          "description": "Covered calendar span; 1 for single-day BRDM."
+        },
+        "allowed_result_levels": {
+          "type": "array",
+          "description": "Ceiling levels this asset may support."
+        },
+        "forbidden_result_levels": {
+          "type": "array",
+          "description": "Levels explicitly forbidden for this asset."
+        },
+        "source": {
+          "type": "string",
+          "description": "Provider or repo-relative path note."
+        },
+        "checksum_or_version": {
+          "type": "string",
+          "description": "sha256 hex or version tag when known."
+        },
+        "notes": {
+          "type": "string"
+        },
+        "relative_path": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "subfields": {
+        "official_data_qualification": {
+          "type": "boolean",
+          "default": false
+        },
+        "multi_day_real_data_supported": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  "current_repository_fact": {
+    "official_data_qualification": false,
+    "official_publication_grade_result_count": 0,
+    "primary_single_day_brdm_data_asset_id": "gnss_brdm_2025_125_01d_single_day"
+  }
+}

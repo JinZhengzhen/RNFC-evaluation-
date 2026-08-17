@@ -1,0 +1,112 @@
+﻿{
+  "task_id": "TASK-REPORT-DUAL-PEAK-PDOP-AND-FIGURE-POLISH-20260817",
+  "result_level": "REPORT_ONLY_SHORT_REPRODUCTION_DEMO",
+  "run_timestamp_utc": "2026-08-17 13:08:55",
+  "repo_head": "459913b3e591cf64c11fd6fe01399f7a6f94df98",
+  "repo_root": "<PROJECT_ROOT>",
+  "matlab_version": "9.13.0.2166757 (R2022b) Update 4",
+  "matlab_release": "2022b",
+  "date": "2025-05-06",
+  "morning_utc_range": [
+    "2025-05-05T23:00:00Z",
+    "2025-05-06T01:00:00Z"
+  ],
+  "morning_cst_range": [
+    "07:00",
+    "09:00"
+  ],
+  "evening_utc_range": [
+    "2025-05-06T09:00:00Z",
+    "2025-05-06T11:00:00Z"
+  ],
+  "evening_cst_range": [
+    "17:00",
+    "19:00"
+  ],
+  "brdm": [
+    {
+      "files": "<LEGACY_PROJECT_ROOT>",
+      "sha256": "dbc01dc9716ab1a63e62b33a9290c2e153d091aac36ff27537b1568f049acfd7"
+    },
+    {
+      "files": "<LEGACY_PROJECT_ROOT>",
+      "sha256": "522a30d2bcb788635fe643efce253afd276ac2e48eda02566938b170fe0b9647"
+    }
+  ],
+  "toe_contract": [
+    {
+      "max_toe_age_hours": 2,
+      "status": "DIAGNOSTIC_VALUE_ONLY"
+    },
+    {
+      "max_toe_age_hours": 2,
+      "status": "PROVISIONAL_NOT_APPROVED"
+    },
+    {
+      "max_toe_age_hours": 2,
+      "status": "NOT_SCIENTIFICALLY_FROZEN"
+    }
+  ],
+  "candidates": {
+    "rnfc": "RNFC_Ns24_Np13_Nd1_idx0001",
+    "walker": "WLC_Ns24_P2_S12_F1_RGT13_1"
+  },
+  "phase_offsets": {
+    "rnfc_raan_deg": 90,
+    "rnfc_ma_deg": 90,
+    "walker_raan_deg": 0,
+    "walker_ma_deg": 0
+  },
+  "grid": {
+    "region_id": "China_Coastal_Corridor",
+    "lat_deg": [
+      25.700000000000003,
+      35.7,
+      40.70000000000001,
+      30.700000000000006,
+      35.7
+    ],
+    "lon_deg": [
+      118.50000000000001,
+      118.50000000000001,
+      118.50000000000001,
+      123.5,
+      123.5
+    ],
+    "alt_m": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "weights_m2": [
+      279154315172.90356,
+      251584066010.31866,
+      234870567579.00568,
+      266382857788.68066,
+      251584066010.31866
+    ]
+  },
+  "elevation_mask_deg": 10,
+  "sensor_half_angle_deg": 60,
+  "clock_model": "per_system_clock_bias",
+  "dop_frame": "ENU",
+  "use_RGT_periodicity": false,
+  "non_periodic_propagation": true,
+  "function_paths": [
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>",
+    "<LEGACY_PROJECT_ROOT>"
+  ]
+}

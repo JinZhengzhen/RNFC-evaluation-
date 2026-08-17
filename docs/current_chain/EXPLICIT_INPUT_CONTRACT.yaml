@@ -1,0 +1,94 @@
+﻿schema_version: 1
+contract_id: REPORT_ONLY_MINIMAL_DEMO_CHAIN_CONTRACT
+status: STATIC_DEFINITION_ONLY
+execution_authorized: false
+generated: 2026-08-17
+
+report_workspace:
+  root: <REPORT_WORKSPACE>
+  run_dir: 20260817_CanonicalMatlabChain
+  write_outside_repo: true
+
+brdm_files:
+  files:
+    - data/gnss_almanac/BRDM00DLR_S_20251250000_01D_MN.rnx
+    - data/gnss_almanac/BRDM00DLR_S_20251260000_01D_MN.rnx
+  selection_mode: EXPLICIT_FILE_LIST
+  system_filter: BDS
+  hash_required: true
+
+simulation:
+  start_utc: "2025-05-05T00:00:00Z"
+  duration_hours: 6
+  dt_min: 10
+  timezone: Asia/Shanghai
+  time_grid_id: explicit_6h_10min
+
+grid:
+  type: single_point_or_3x3
+  lat_deg: 31.2304
+  lon_deg: 121.4737
+  alt_m: 0
+  min_elevation_deg: 10
+
+candidates:
+  rnfc:
+    pool_csv: data/paper_results/v29_s09c0_materialization_20260519T154909Z/phase9c0_rnfc_candidate_pool.csv
+    candidate_ids:
+      - RNFC_Ns24_Np13_Nd1_idx0001
+      - RNFC_Ns24_Np13_Nd1_idx0004
+  walker:
+    pool_csv: data/paper_results/v29_s09c0_materialization_20260519T154909Z/phase9c0_walker_candidate_pool.csv
+    candidate_ids:
+      - WLC_Ns24_P2_S12_F1_RGT13_1
+  selection_mode: EXPLICIT_CANDIDATE_ID
+
+bds_filters:
+  prn_rule: filter_bds3_prn_19_46_59_62
+  health_rule: filter_healthy_almanac
+  orbit_classification: classify_bds_orbits
+
+ephemeris:
+  mode: multiday
+  max_toe_age_hours: 2.0
+  toe_contract_status: PROVISIONAL_HUMAN_CONFIRM_REQUIRED
+  selection_direction: nearest_absolute_pending_contract
+  future_toe_treatment: pending_contract
+  missing_record_behavior: pending_contract
+
+navigation:
+  dop_evaluator: navperf.dop_timeseries
+  evaluator_version: navperf_dop_v1_lsq_20250517
+  clock_model_id: per_system_clock_bias
+  clock_per_system: true
+  frame: ENU
+  access_requires_sat_ecef: true
+
+peak_windows:
+  timezone: Asia/Shanghai
+  intervals:
+    - [7, 9]
+    - [17, 19]
+
+outputs:
+  workspace: REPORT_WORKSPACE
+  json: explicit_input_run_summary.json
+  csv: explicit_input_candidate_metrics.csv
+  optional_mat: explicit_input_pdop.mat
+  manifest_required_fields:
+    - run_id
+    - result_level
+    - data_asset_id
+    - evaluator_version
+    - clock_model
+    - brdm_sha256
+    - config_snapshot
+
+prohibited_inputs:
+  - data/paper_results/last_run.txt
+  - data/results/latest.txt
+  - max(datenum)
+  - scripts_legacy
+  - _AI_REVIEW_EXPORT
+  - REVIEW_REPO
+  - data/paper_results/paper_package automatic input

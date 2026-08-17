@@ -1,0 +1,51 @@
+# Example scenario: Greater Bay Area (GBA), morning + evening peaks (commute dual peak).
+# Schema: ARCHITECTURE.md §3
+
+scenario:
+  name: gba_dualpeak
+  region: GBA
+  epoch_utc: "2026-04-26T00:00:00Z"
+  duration_days: 14
+
+orbit_common:
+  NpNd_sweep:
+    - [15, 1]
+    - [29, 2]
+    - [44, 3]
+    - [59, 4]
+    - [74, 5]
+    - [89, 6]
+  Np_Nd_options:
+    - [89, 6]
+    - [11, 6]
+  inc_deg: 80.0
+  ecc: 0.001
+  argp_deg: 0.0
+
+sensor:
+  type: cone
+  half_angle_deg: 60.0
+  min_elevation_deg: 10.0
+
+constellation_search:
+  Ns_range: [16, 64]
+  Ns_sweep: [20, 30, 40, 50, 60, 80]
+  NOmega_ratio_range: [0.3, 1.0]
+
+time_window:
+  tz: Asia/Shanghai
+  daily_intervals:
+    - [7, 9]
+    - [17, 19]
+
+navigation:
+  reference_gnss:
+    - { sys: GPS, almanac: data/gnss_almanac/gps_almanac.txt }
+    - { sys: BDS, almanac: data/gnss_almanac/bds_almanac.txt }
+    - { sys: GAL, almanac: data/gnss_almanac/gal_almanac.txt }
+  dop_threshold_PDOP: 6.0
+
+objectives:
+  - { name: windowed_availability_dual_peak, weight: 1.0 }
+  - { name: worst_PDOP_evening_peak, weight: 0.4 }
+  - { name: mean_PDOP_all_peaks, weight: 0.6 }

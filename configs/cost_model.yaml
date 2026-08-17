@@ -1,0 +1,34 @@
+# Parametric life-cycle cost model for early-stage constellation trades.
+# Units are USD 2026 unless otherwise stated. Values are assumptions for
+# sensitivity analysis, not vendor quotes.
+
+currency:
+  base: USD_2026
+  cny_per_usd_mid: 7.2
+
+boe_references:
+  - { id: nasa_ceh, source_type: official, url: "https://www.nasa.gov/ocfo/ppc-corner/nasa-cost-estimating-handbook-ceh/", note: "NASA cost estimating process and BOE discipline." }
+  - { id: nasa_pcec, source_type: official, url: "https://www.nasa.gov/ocfo/ppc-corner/pcec-project-cost-estimating-capability/", note: "Parametric project cost estimating capability." }
+  - { id: esa_cost_engineering, source_type: official, url: "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Cost_Engineering", note: "ESA space cost engineering overview." }
+  - { id: spacex_rideshare, source_type: official, url: "https://www.spacex.com/rideshare/", note: "Published rideshare service reference; scenario prices remain assumptions." }
+
+satellite:
+  mass_kg: { low: 50, mid: 100, high: 200, method: analogy, source: assumption }
+  unit_cost_musd: { low: 1.5, mid: 3.0, high: 8.0, method: parametric, source: assumption }
+
+launch:
+  price_per_kg_usd: { low: 5000, mid: 8000, high: 15000, method: analogy, source: spacex_rideshare }
+  fixed_cost_per_launch_musd: { low: 0.3, mid: 1.0, high: 3.0, method: engineering_build_up, source: assumption }
+  sats_per_launch: { low: 8, mid: 12, high: 16, method: engineering_build_up, source: assumption }
+
+deployment:
+  plane_deployment_cost_musd: { low: 0.10, mid: 0.35, high: 1.00, method: engineering_build_up, source: assumption }
+  phasing_cost_per_sat_musd: { low: 0.02, mid: 0.05, high: 0.15, method: engineering_build_up, source: assumption }
+
+operations:
+  annual_ops_per_sat_musd: { low: 0.03, mid: 0.08, high: 0.20, method: parametric, source: assumption }
+  annual_ops_per_plane_musd: { low: 0.02, mid: 0.06, high: 0.15, method: parametric, source: assumption }
+  mission_lifetime_years: { low: 3, mid: 5, high: 7, method: assumption, source: assumption }
+
+replenishment:
+  replacement_fraction_per_lifecycle: { low: 0.05, mid: 0.15, high: 0.30, method: parametric, source: assumption }

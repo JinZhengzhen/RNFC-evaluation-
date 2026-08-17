@@ -1,0 +1,117 @@
+{
+  "schema_name": "result_manifest",
+  "schema_version": "0.2-draft-round07b-precheck",
+  "description": "Contract for data/paper_results/<run_id>/result_manifest.json. Valid JSON for human and tooling consumption.",
+  "required": [
+    "run_id",
+    "result_level",
+    "official",
+    "publication_grade",
+    "clock_model",
+    "data_asset_id",
+    "evaluator_version",
+    "pipeline_entry",
+    "forbidden_inputs_used",
+    "legacy_inputs_used",
+    "authorization_status"
+  ],
+  "required_for_levels": [
+    "paper_candidate",
+    "official_publication_grade"
+  ],
+  "allowed_result_levels_precheck": [
+    "dry_run",
+    "smoke",
+    "pilot_diagnostic"
+  ],
+  "forbidden_result_levels_precheck": [
+    "engineering",
+    "paper_candidate",
+    "official",
+    "official_publication_grade"
+  ],
+  "references": [
+    "DATA_ASSET_MANIFEST.md",
+    "docs/EVALUATOR_CONTRACT.md",
+    "docs/WALKER_BASELINE_FAIRNESS_CONTRACT.md",
+    "CLOCK_MODEL_DECISION.md",
+    "BDS_FILTER_CONTRACT.md",
+    "RESULT_LEVELS.md",
+    "docs/schemas/data_asset_manifest.schema.json"
+  ],
+  "publication_binding_rules": {
+    "official_must_be_false_until_authorized": "When authorization_status is Round07B_NOT_AUTHORIZED, official and publication_grade must be false; result_level official and official_publication_grade are hard errors in S01.",
+    "data_asset_manifest_path_required_for": [
+      "paper_candidate",
+      "official_publication_grade"
+    ],
+    "result_level_official_requires": "Linked data_asset_manifest.json must set qualification.official_data_qualification=true before result_manifest.result_level may be official_publication_grade.",
+    "uses_latest_txt": "Must be false for paper_candidate and official_publication_grade.",
+    "uses_legacy_data_results": "Must be false for paper_candidate and official_publication_grade.",
+    "source_data_dir": "Must resolve under data/paper_results/<run_id>/source_data only."
+  },
+  "s00_gate_note": "Validated by scripts_paper/S00_validate_paper_contracts.m (non-numerical). S00 PASS is not paper-ready.",
+  "fields": {
+    "run_id": {
+      "type": "string",
+      "description": "Stable directory name under data/paper_results/<run_id>/; no latest.txt resolution."
+    },
+    "result_level": {
+      "type": "string",
+      "description": "One of RESULT_LEVELS.md. Precheck allows dry_run, smoke, pilot_diagnostic only."
+    },
+    "official": {
+      "type": "boolean",
+      "description": "Must be false until Round 07B authorized and all gates satisfied."
+    },
+    "publication_grade": {
+      "type": "boolean",
+      "description": "Must be false until explicit promotion; never inferred from mode=official."
+    },
+    "clock_model": {
+      "type": "object",
+      "description": "Frozen clock block; same object required for RNFC and Walker arms in comparative runs.",
+      "required_subfields": [
+        "clock_model_id",
+        "clock_per_system"
+      ]
+    },
+    "data_asset_id": {
+      "type": "string",
+      "description": "Registered asset id from DATA_ASSET_MANIFEST.md / data_asset_manifest.json."
+    },
+    "evaluator_version": {
+      "type": "string",
+      "description": "Frozen evaluator revision token per EVALUATOR_CONTRACT.md."
+    },
+    "pipeline_entry": {
+      "type": "string",
+      "description": "Must be scripts_paper/S01_paper_dry_run.m for S01 dry-runs; never root s*.m."
+    },
+    "forbidden_inputs_used": {
+      "type": "array",
+      "description": "List of forbidden input tags used; must be empty [] for valid paper runs."
+    },
+    "legacy_inputs_used": {
+      "type": "array",
+      "description": "List of legacy input tags; must be empty [] for valid paper runs."
+    },
+    "authorization_status": {
+      "type": "string",
+      "description": "e.g. Round07B_NOT_AUTHORIZED until user authorizes Round 07B."
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "iso8601-z"
+    },
+    "bds_filter_version": {
+      "type": "string"
+    },
+    "data_asset_manifest_path": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

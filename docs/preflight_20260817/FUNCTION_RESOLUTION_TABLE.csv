@@ -1,0 +1,19 @@
+﻿FunctionName,ExistFile,WhichAll,ResolvedPath,ExpectedCorePath,ResolutionOK,DuplicatesFound,ForbiddenTokenFound
+navperf.load_gnss_almanac,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/load_gnss_almanac.m,1,0,0
+navperf.load_multiday_brdm,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/load_multiday_brdm.m,1,0,0
+navperf.select_unique_almanac_records,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/select_unique_almanac_records.m,1,0,0
+navperf.select_ephemeris_by_toe,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/select_ephemeris_by_toe.m,1,0,0
+navperf.filter_bds3_prn,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/filter_bds3_prn.m,1,0,0
+navperf.filter_healthy_almanac,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/filter_healthy_almanac.m,1,0,0
+navperf.gnss_visibility,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/gnss_visibility.m,1,0,0
+navperf.dop_timeseries,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/dop_timeseries.m,1,0,0
+navperf.compute_peak_window_metrics,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+navperf/compute_peak_window_metrics.m,1,0,0
+coverage.compute_access,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+coverage/compute_access.m,1,0,0
+coverage.load_region,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+coverage/load_region.m,1,0,0
+coverage.make_grid,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+coverage/make_grid.m,1,0,0
+rnfc.enumerate_all,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+rnfc/enumerate_all.m,1,0,0
+rnfc.params_to_constellation,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+rnfc/params_to_constellation.m,1,0,0
+validate.build_walker_delta,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+validate/build_walker_delta.m,1,0,0
+constellation.apply_global_offsets,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+constellation/apply_global_offsets.m,1,0,0
+orbit.rgt_semi_major_axis,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+orbit/rgt_semi_major_axis.m,1,0,0
+orbit.propagate_J2_mean,0,<LEGACY_PROJECT_ROOT> % static method or package function,<LEGACY_PROJECT_ROOT>  % static method or package function,+orbit/propagate_J2_mean.m,1,0,0
